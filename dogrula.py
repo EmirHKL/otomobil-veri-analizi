@@ -1,4 +1,5 @@
 """Tahminlerle özetlerin ve saklanan veri ayrımlarının tutarlılık testleri."""
+import hashlib
 import json
 from pathlib import Path
 import unittest
@@ -21,6 +22,17 @@ def oku(ad):
 
 
 class AnalizTesti(unittest.TestCase):
+    def test_uci_dosyalari(self):
+        """UCI arşivlerindeki ham dosyalar yerel kopyalarla aynı olmalı."""
+        beklenen = {
+            "auto-mpg.data": "48b830e11feee5572525f8f1691ddb9d38d3d7b7063edcd8fca672c2a5e17d8d",
+            "car.data": "b703a9ac69f11e64ce8c223c0a40de4d2e9d769f7fb20be5f8f2e8a619893d83",
+        }
+        for dosya, iz in beklenen.items():
+            with self.subTest(dosya=dosya):
+                ham = (SONUC.parent / "veri" / dosya).read_bytes()
+                self.assertEqual(hashlib.sha256(ham).hexdigest(), iz)
+
     def deney(self, modul, hedef, puan, ortalama, en_iyi):
         ad = modul.__name__
         df = modul.veri_oku()

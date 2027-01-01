@@ -85,3 +85,11 @@ CSV dosyalarında `satir` kaynak dosyadaki sıfırdan başlayan satır indeksidi
 - Bohanec, M. (1988). [Car Evaluation](https://doi.org/10.24432/C5JP48). UCI Machine Learning Repository. [Veri dosyası](veri/car.data).
 
 İki ham dosya [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) kapsamında değiştirilmeden dağıtılmıştır. İki basamaklı yılın dört basamağa çevrilmesi, eksik değerlerin tamamlanması ve kategorik kodlama analiz sırasında uygulanır. Grafikler ve sonuç tabloları bu verilerden üretilmiştir.
+
+### Kaynak ve sonuç denetimi
+
+[Auto MPG arşivindeki](https://archive.ics.uci.edu/static/public/9/auto+mpg.zip) `auto-mpg.data` ve [Car Evaluation arşivindeki](https://archive.ics.uci.edu/static/public/19/car+evaluation.zip) `car.data` dosyaları yerel kopyalarla bayt düzeyinde karşılaştırıldı. `python dogrula.py` komutu bu dosyaların SHA-256 değerlerini çevrimdışı kontrol eder. Ayrıca eğitim ve test ayrımlarını, doğrulama puanlarını ve seçilen modellerin test ölçütlerini sınar.
+
+UCI, Car Evaluation veri setinin arşive eklenme tarihini 1997, önerilen kaynakçada yayın yılını 1988 olarak verir. Burada UCI’nin önerdiği atıf yılı kullanıldı. Auto MPG için aynı araç adı birden fazla kayıtta bulunabildiğinden grup sayısı doğrudan ham dosyadan hesaplandı.
+
+Yöntemler için scikit-learn 1.7.2 belgelerindeki [çapraz doğrulama](https://scikit-learn.org/1.7/modules/cross_validation.html) ve [model değerlendirme ölçütleri](https://scikit-learn.org/1.7/modules/model_evaluation.html) bölümlerine bakabilirsiniz.

@@ -184,6 +184,9 @@ def olustur(hedef=KOK / "Rapor.pdf", ogrenci="", depo=""):
     r.p("Rastgele orman, her araç için eğitim medyanını tahmin eden yönteme göre test hatasını "
         "<b>%69,0</b> azalttı. Karar ağacı ise <b>346 profilden 337’sini</b> doğru sınıflandırdı. "
         "Seyrek sınıfların da hesaba katıldığı makro F1 puanı <b>0,945</b> oldu.")
+    r.not_yaz('Yöntem kaynakları için scikit-learn 1.7.2 belgelerindeki '
+              f'<link href="https://scikit-learn.org/1.7/modules/cross_validation.html" color="{TEAL}">çapraz doğrulama</link> ve '
+              f'<link href="https://scikit-learn.org/1.7/modules/model_evaluation.html" color="{TEAL}">başarı ölçütleri</link> bölümlerine bakınız.', 6)
     if depo:
         r.not_yaz(f'<b>Proje deposu</b>   <link href="{depo}" color="{TEAL}">{depo}</link> (özel)', 0)
     else:
@@ -192,7 +195,7 @@ def olustur(hedef=KOK / "Rapor.pdf", ogrenci="", depo=""):
 
     r.sayfa(2, "REGRESYON     /     VERİ VE KEŞİF")
     r.baslik("Yakıt verimliliğini neler açıklıyor?")
-    r.p("<b>Auto MPG</b> veri setinde 1970–1982 model yıllarına ait 398 kayıt bulunuyor. "
+    r.p("<b>Auto MPG</b> veri setinde 1970–1982 model yıllarına ait 398 kayıt ve yedi girdi bulunuyor. "
         "Hedef, şehir içi sürüşte bir galon yakıtla gidilen mil sayısıdır (MPG). "
         "MPG yükseldikçe aynı miktarda yakıtla daha uzun yol alınır.")
     r.ara("Değişkenler ve veri kalitesi")
@@ -283,11 +286,11 @@ def olustur(hedef=KOK / "Rapor.pdf", ogrenci="", depo=""):
         "göre ardışık ayrımlar yapar. Rastgele orman ise 200 ağacın sınıf olasılıklarını "
         "birleştirir. Referans yöntem her profile “uygun değil” etiketini verir.")
     r.ara("Model karşılaştırması")
-    tablo = [["Yöntem", "ÇD F1 ± SS", "Doğruluk", "Kesinlik", "Duyarlılık", "F1"]]
+    tablo = [["Yöntem", "ÇD makro F1 ± SS", "Doğruluk", "Kesinlik", "Duyarlılık", "Makro F1"]]
     for d in sin.itertuples():
         tablo.append([d.model, f"{tr(d.cv_f1, 3)} ± {tr(d.cv_std, 3)}", "%"+tr(100*d.dogruluk),
                       tr(d.kesinlik, 3), tr(d.duyarlilik, 3), tr(d.makro_f1, 3)])
-    r.tablo(tablo, [26, 20, 15, 14, 15, 10], secim=3, boy=9.1)
+    r.tablo(tablo, [24, 22, 14, 13, 14, 13], secim=3, boy=9)
     r.not_yaz("ÇD sütunu beş kattaki makro F1 ortalamasını ve standart sapmasını verir. Son dört sütun test "
               "sonuçlarıdır. Kesinlik, duyarlılık ve F1 için sınıf ortalamaları eşit ağırlıkla hesaplandı.")
     r.p("<b>Neden karar ağacı?</b> Eğitimdeki çapraz doğrulamada karar ağacı 0,934, rastgele orman "
