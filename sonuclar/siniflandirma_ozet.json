@@ -1,0 +1,32 @@
+{
+  "secilen_model": "Karar ağacı",
+  "secim_olcutu": "5 katlı tabakalı çapraz doğrulamada en yüksek ortalama makro F1",
+  "tohum": 42,
+  "satir": 1728,
+  "egitim": 1382,
+  "test": 346,
+  "dogru": 337,
+  "yanlis": 9,
+  "eksik": 0,
+  "tekrar": 0,
+  "sinif_sayilari": {
+    "tum": {
+      "unacc": 1210,
+      "acc": 384,
+      "good": 69,
+      "vgood": 65
+    },
+    "egitim": {
+      "unacc": 968,
+      "acc": 307,
+      "good": 55,
+      "vgood": 52
+    },
+    "test": {
+      "unacc": 242,
+      "acc": 77,
+      "good": 14,
+      "vgood": 13
+    }
+  }
+}

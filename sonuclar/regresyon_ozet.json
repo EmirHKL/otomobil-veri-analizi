@@ -1,0 +1,17 @@
+{
+  "secilen": "Rastgele orman",
+  "satir_sayisi": 398,
+  "egitim": 321,
+  "test": 77,
+  "ad_sayisi": 305,
+  "egitim_ad": 244,
+  "test_ad": 61,
+  "eksik_hp": 6,
+  "tekrar": 0,
+  "agirlik_mpg_r": -0.8412880704818041,
+  "mpg_medyan": 22.5,
+  "mpg_ortalama": 23.387538940809968,
+  "mae_azalma_yuzde": 69.029637029637,
+  "artik_ortalama": -0.1878095238095213,
+  "hata_3_mpg_icinde": 60
+}

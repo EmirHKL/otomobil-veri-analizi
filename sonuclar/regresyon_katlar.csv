@@ -1,0 +1,21 @@
+kat,model,mae
+1,Medyan tahmini,6.39923076923077
+2,Medyan tahmini,6.88125
+3,Medyan tahmini,7.0375
+4,Medyan tahmini,6.2921875
+5,Medyan tahmini,6.2109375
+1,Doğrusal regresyon,2.9424919769942077
+2,Doğrusal regresyon,2.5437210535868244
+3,Doğrusal regresyon,2.6056240388385383
+4,Doğrusal regresyon,2.5689732336956332
+5,Doğrusal regresyon,2.0265433889921596
+1,Karar ağacı,2.332532451589082
+2,Karar ağacı,3.309567957915741
+3,Karar ağacı,2.4356244405024157
+4,Karar ağacı,1.9999910985396177
+5,Karar ağacı,2.2269267256181315
+1,Rastgele orman,2.088794871794869
+2,Rastgele orman,2.3451562500000005
+3,Rastgele orman,2.0574479166666664
+4,Rastgele orman,1.816369791666664
+5,Rastgele orman,1.5853802083333286
